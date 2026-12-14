@@ -120,9 +120,9 @@ class ModeloLocal:
         visible, llamadas = analizar_salida(crudo)
         reintento = False
         if not visible and not llamadas:                         # salida vacia o ilegible: un reintento con un recordatorio
-            reintento = True
-            crudo = str(pipe.generate(prompt + "(Responde con una llamada <tool_call> valida o con texto.)\n",
-                                      max_new_tokens=MAX_TOKENS, do_sample=False, apply_chat_template=False))
+            reintento = True                                     # reintento con muestreo: con decodificacion fija repetiria lo mismo
+            crudo = str(pipe.generate(prompt, max_new_tokens=MAX_TOKENS, do_sample=True, temperature=0.3, top_p=0.9,
+                                      rng_seed=7, apply_chat_template=False))
             visible, llamadas = analizar_salida(crudo)
         if not visible and not llamadas:
             visible = "(El modelo no produjo una respuesta valida.)"
