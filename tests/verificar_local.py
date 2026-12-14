@@ -76,6 +76,7 @@ ok("llm_local: ChatML con herramientas", "<tools>" in llm_local.a_chatml("sys", 
 
 class Falso:                                                     # pipeline falso: prueba el camino invoke() completo
     def generate(self, prompt, **kw):
+        assert kw.get("apply_chat_template") is False, "el prompt ChatML no debe pasar otra vez por la plantilla"
         return '<tool_call>\n{"name": "banderas_riesgo", "arguments": {"empresa_id": "E-02"}}\n</tool_call>'
 
 

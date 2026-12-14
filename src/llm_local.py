@@ -93,7 +93,8 @@ class ModeloLocal:
         pipe = self._pipeline()
         self._pipe = pipe
         t0 = time.perf_counter()
-        salida = pipe.generate(prompt, max_new_tokens=MAX_TOKENS, do_sample=False)
+        # apply_chat_template=False: el prompt ya es ChatML; si no, GenAI lo envuelve otra vez en la plantilla del modelo
+        salida = pipe.generate(prompt, max_new_tokens=MAX_TOKENS, do_sample=False, apply_chat_template=False)
         METRICAS.append({"segundos": round(time.perf_counter() - t0, 2), "dispositivo": self.dispositivo,
                          "caracteres_prompt": len(prompt)})
         visible, llamadas = analizar_salida(str(salida))
