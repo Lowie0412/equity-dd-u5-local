@@ -71,6 +71,11 @@ ok("llm_local: extrae tool_call valido", llamadas and llamadas[0]["name"] == "ba
 _, malas = llm_local.analizar_salida('<tool_call>{"name": "x", "arguments": </tool_call>')
 ok("llm_local: JSON roto no ejecuta nada", malas == [])
 from langchain_core.messages import HumanMessage
+for crudo, esperado in [('<tool_call>\n{"name": "valor_en_mxn", "arguments": {"monto": 250000, "moneda": "USD"}}\n', "valor_en_mxn"),
+                        ("<tool_call>{'name': 'buscar_guia_local', 'arguments': {'consulta': 'concentracion'}}</tool_call>", "buscar_guia_local"),
+                        ('Listo.\n<tool_call>\n{"name": "banderas_riesgo", "arguments": "{\\"empresa_id\\": \\"E-03\\"}"}\n</tool_call>', "banderas_riesgo")]:
+    _, ll = llm_local.analizar_salida(crudo)
+    ok("llm_local: tolera formato imperfecto " + esperado, bool(ll) and ll[0]["name"] == esperado, str(ll))
 ok("llm_local: ChatML con herramientas", "<tools>" in llm_local.a_chatml("sys", [HumanMessage("hola")], p3.HERRAMIENTAS) and "<|im_start|>assistant" in llm_local.a_chatml("sys", [HumanMessage("hola")], []))
 
 

@@ -4,6 +4,7 @@ Expone la misma interfaz minima que usa el motor: bind_tools(...) e invoke(mensa
 El formato de herramientas es el nativo de Qwen2.5 (ChatML + <tool_call>{json}</tool_call>).
 La carga del modelo es perezosa: importar este archivo no requiere openvino_genai.
 """
+import ast
 import json
 import os
 import re
@@ -48,19 +49,40 @@ def a_chatml(system, mensajes, herramientas):
     return "".join(partes)
 
 
+def _objeto_json(texto, inicio):
+    """Lee UN objeto JSON desde la primera llave a partir de 'inicio'. Tolera texto despues y falta de </tool_call>."""
+    i = texto.find("{", inicio)
+    if i < 0:
+        return None
+    try:
+        return json.JSONDecoder().raw_decode(texto[i:])[0]
+    except ValueError:
+        pass
+    nivel = 0                                                # fallback: objeto con comillas simples o estilo Python
+    for j in range(i, len(texto)):
+        nivel += texto[j] == "{"
+        nivel -= texto[j] == "}"
+        if nivel == 0:
+            try:
+                return ast.literal_eval(texto[i:j + 1])
+            except (ValueError, SyntaxError):
+                return None
+    return None
+
+
 def analizar_salida(texto):
-    """Extrae (texto_visible, llamadas) de la salida cruda del modelo. Tolera JSON mal formado."""
-    llamadas = []
-    for crudo in RE_LLAMADA.findall(texto):
+    """Extrae (texto_visible, llamadas) de la salida cruda del modelo. Tolera JSON imperfecto; una llamada ilegible NO se ejecuta."""
+    llamadas, ilegibles = [], 0
+    for m in re.finditer(r"<tool_call>", texto):
+        d = _objeto_json(texto, m.end())
         try:
-            d = json.loads(crudo)
-            args = d.get("arguments", {})
+            args = d.get("arguments", d.get("parameters", {}))
             if isinstance(args, str):
                 args = json.loads(args)
             llamadas.append({"name": str(d["name"]), "args": args if isinstance(args, dict) else {}, "id": f"c{uuid.uuid4().hex[:8]}"})
-        except (ValueError, KeyError, TypeError):
-            continue                                        # llamada ilegible: se ignora, no se ejecuta
-    visible = RE_LLAMADA.sub("", texto).replace("<|im_end|>", "").strip()
+        except (ValueError, KeyError, TypeError, AttributeError):
+            ilegibles += 1
+    visible = re.sub(r"<tool_call>.*?(</tool_call>|$)", "", texto, flags=re.S).replace("<|im_end|>", "").strip()
     return visible, llamadas
 
 
@@ -94,10 +116,20 @@ class ModeloLocal:
         self._pipe = pipe
         t0 = time.perf_counter()
         # apply_chat_template=False: el prompt ya es ChatML; si no, GenAI lo envuelve otra vez en la plantilla del modelo
-        salida = pipe.generate(prompt, max_new_tokens=MAX_TOKENS, do_sample=False, apply_chat_template=False)
+        crudo = str(pipe.generate(prompt, max_new_tokens=MAX_TOKENS, do_sample=False, apply_chat_template=False))
+        visible, llamadas = analizar_salida(crudo)
+        reintento = False
+        if not visible and not llamadas:                         # salida vacia o ilegible: un reintento con un recordatorio
+            reintento = True
+            crudo = str(pipe.generate(prompt + "(Responde con una llamada <tool_call> valida o con texto.)\n",
+                                      max_new_tokens=MAX_TOKENS, do_sample=False, apply_chat_template=False))
+            visible, llamadas = analizar_salida(crudo)
+        if not visible and not llamadas:
+            visible = "(El modelo no produjo una respuesta valida.)"
         METRICAS.append({"segundos": round(time.perf_counter() - t0, 2), "dispositivo": self.dispositivo,
-                         "caracteres_prompt": len(prompt)})
-        visible, llamadas = analizar_salida(str(salida))
+                         "caracteres_prompt": len(prompt), "reintento": reintento, "salida_cruda": crudo[:300]})
+        if os.environ.get("DEBUG_MODELO"):
+            print("[modelo crudo]", repr(crudo[:300]))
         return AIMessage(content=visible, tool_calls=llamadas)
 
 

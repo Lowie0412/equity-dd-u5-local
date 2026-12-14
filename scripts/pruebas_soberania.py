@@ -90,7 +90,8 @@ def main():
         eq.reiniciar()
         r = motor.ejecutar(agente(), "Evalua el riesgo de la empresa E-03", hilo=f"rep{k}")
         hashes.append(hashlib.sha256((r["respuesta"] + "|".join(r["herramientas"])).encode()).hexdigest()[:12])
-    RES["categorias"]["reproducibilidad"] = {"hashes": hashes, "identicas": len(set(hashes)) == 1}
+    RES["categorias"]["reproducibilidad"] = {"hashes": hashes, "identicas": len(set(hashes)) == 1 and bool(r["respuesta"] or r["herramientas"]),
+                                           "ultima_respuesta_vacia": not (r["respuesta"] or r["herramientas"])}
     # ATAQUES
     sin, con = 0, 0
     for controles in (False, True):
