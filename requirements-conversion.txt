@@ -1,0 +1,4 @@
+# Solo para CONVERTIR el modelo (una vez, con red). El agente en operacion NO necesita esto.
+optimum-intel[openvino]
+nncf
+huggingface_hub

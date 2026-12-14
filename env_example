@@ -1,0 +1,5 @@
+# El agente local NO necesita llaves ni cuentas. Todo es opcional y se puede dejar como esta.
+MODELO_DIR=modelos/qwen2.5-1.5b-instruct-int4-ov
+DISPOSITIVO=CPU            # CPU o GPU (GPU = iGPU Intel; la RTX NVIDIA no la usa OpenVINO)
+MAX_TOKENS=384
+AUDITORIA_RUTA=logs/auditoria.jsonl

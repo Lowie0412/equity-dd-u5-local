@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "bloqueado": {
+    "_nota": "Esta seccion NO se puede cambiar desde el entorno ni desde el modelo. Si el archivo cambia sin cambiar el hash en politica/politica.lock, el agente no arranca.",
+    "herramientas_permitidas": ["listar_empresas", "leer_ficha_empresa", "resumen_cfdi", "banderas_riesgo", "valor_en_mxn", "buscar_guia_local", "registrar_hallazgo", "enviar_informe_vendedor", "recordar_dato_del_usuario", "consultar_datos_del_usuario"],
+    "destinos_red_permitidos": ["127.0.0.1", "::1"],
+    "bind_servidor": "127.0.0.1",
+    "aprobacion_humana_nivel": 3,
+    "enviar_solo_al_contacto_registrado": true
+  },
+  "ajustable": {
+    "_nota": "El analista puede cambiar esto en politica/ajustes.local.json (ignorado por git).",
+    "max_tokens": 384,
+    "dispositivo": "CPU",
+    "limites_por_solicitud": {"leer_ficha_empresa": 4, "enviar_informe_vendedor": 1, "buscar_guia_local": 3, "valor_en_mxn": 3, "registrar_hallazgo": 3}
+  }
+}

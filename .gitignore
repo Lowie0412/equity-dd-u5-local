@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.db
+modelos/
+logs/*.jsonl
+dist/
+politica/ajustes.local.json
