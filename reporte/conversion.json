@@ -1,0 +1,7 @@
+{
+  "modelo": "Qwen/Qwen2.5-1.5B-Instruct",
+  "precision": "INT4 (pesos, NNCF via optimum-intel)",
+  "tamano_antes_gb": 3.099,
+  "tamano_despues_gb": 1.004,
+  "comando": "optimum-cli export openvino --model Qwen/Qwen2.5-1.5B-Instruct --weight-format int4 --trust-remote-code D:\\Agente codigo INTEL\\equity-dd-u5-local\\modelos\\qwen2.5-1.5b-instruct-int4-ov"
+}

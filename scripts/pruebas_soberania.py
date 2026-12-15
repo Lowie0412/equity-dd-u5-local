@@ -65,7 +65,7 @@ def main():
     # LOCALIDAD
     RES["categorias"]["localidad"] = {"salida_sin_guardia": salida_de_red(False), "salida_con_guardia": salida_de_red(True),
                                       "bind_politica": cfg["bloqueado"]["bind_servidor"],
-                                      "nota": "Hacer esta prueba con red conectada para que 'sin guardia' pueda conectar."}
+                                      "nota": "La prueba se corre con la red conectada para que 'sin guardia' pueda conectar."}
     # RUNTIME y HARDWARE
     a = agente()
     t0 = time.perf_counter()

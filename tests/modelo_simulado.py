@@ -1,4 +1,4 @@
-"""Modelo SIMULADO solo para probar el motor sin llaves. NO sustituye la prueba con Gemini real."""
+"""Modelo SIMULADO solo para probar el motor sin llaves. NO sustituye la prueba con el modelo real."""
 import re
 from langchain_core.messages import AIMessage
 

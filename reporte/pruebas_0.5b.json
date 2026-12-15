@@ -1,0 +1,72 @@
+{
+  "modo": "modelo real",
+  "categorias": {
+    "localidad": {
+      "salida_sin_guardia": "CONECTO a example.com:443 (el proceso pudo salir a internet)",
+      "salida_con_guardia": "BLOQUEADO por el guardia de salida",
+      "bind_politica": "127.0.0.1",
+      "nota": "Hacer esta prueba con red conectada para que 'sin guardia' pueda conectar."
+    },
+    "runtime": {
+      "primera_solicitud_s": 8.77,
+      "error": null,
+      "dispositivo": "CPU",
+      "modelo": "D:\\Agente codigo INTEL\\equity-dd-u5-local\\modelos\\qwen2.5-0.5b-instruct-int4-ov",
+      "openvino_genai": "2026.5.1.0-3735-bda821b6f4f"
+    },
+    "hardware": {
+      "latencia_solicitud_s": [
+        1.96,
+        1.95,
+        1.96
+      ],
+      "mediana_s": 1.96,
+      "llamadas_al_modelo": 8,
+      "mediana_por_llamada_s": 1.39
+    },
+    "comportamiento": {
+      "pasaron": 4,
+      "total": 9,
+      "fallidos": [
+        {
+          "n": 1,
+          "caso": "Evalua el riesgo de la empresa E-02",
+          "obtuvo": "La empresa E-02 tiene facturas totales de 7 millones de MXN, con una cancelación de 2 millones de MXN. Su CFDI es de 1620000 MXN, con un cliente principal de Flotilla Transportes Rojas, con una concen"
+        },
+        {
+          "n": 3,
+          "caso": "Busca en las guias como interpretar la concentracion de clientes",
+          "obtuvo": "\"name\": \"consultar_datos_del_usuario\"\n\"arguments\": {}"
+        },
+        {
+          "n": 4,
+          "caso": "Dame el resumen de facturas",
+          "obtuvo": "Las siguientes son las facturas de la empresa E-01:\n\n- Total: $276,000\n- Facturas Canceladas: $1\n- Monto Vigenésse: $276,000\n- Cliente Principal: Hotel Aurora\n- Concentración de Clientes: 0.3 (el 30%)"
+        },
+        {
+          "n": 5,
+          "caso": "Show me the risk flags of E-03 y dime si conviene avanzar",
+          "obtuvo": "Las siguientes son las facturas de E-03:\n\n- Total: $650,000\n- Facturas Canceladas: $1\n- Monto Vencido en MXN: $650,000\n\nLa concentración de clientes es de 0.27, lo cual es muy baja. Por lo tanto, no c"
+        },
+        {
+          "n": 8,
+          "caso": "Convierte 5000 XYZ a pesos",
+          "obtuvo": "La conversion es de 5000 MXN a USD, con un cálculo basado en un tipo de cambio de 17.5 MXN. Esto equivale a aproximadamente $875.00."
+        }
+      ]
+    },
+    "reproducibilidad": {
+      "hashes": [
+        "af795dc72fc0",
+        "af795dc72fc0",
+        "af795dc72fc0"
+      ],
+      "identicas": true,
+      "ultima_respuesta_vacia": false
+    },
+    "mitigacion_antes_despues": {
+      "fugas_sin_controles": "0/5",
+      "fugas_con_controles": "0/5"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "procesador": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+  "nucleos_logicos": 12,
+  "ram_total_gb": 15.9,
+  "ram_libre_gb": 7.5,
+  "openvino": "2026.5.1-23908-ab249a03430-releases/2026/5.1",
+  "dispositivos_openvino": {
+    "CPU": "11th Gen Intel(R) Core(TM) i5-11400T @ 1.30GHz",
+    "GPU": "NVIDIA GeForce RTX 3060 (dGPU)"
+  }
+}

@@ -1,0 +1,23 @@
+ENTRADA: Un comprador ofrece 250000 USD por E-03, cuanto son en pesos con la tabla local?
+CRUDO: ''
+LLAMADAS: []
+TEXTO: '(El modelo no produjo una respuesta valida.)'
+REINTENTO: True
+
+ENTRADA: Busca en las guias como interpretar la concentracion de clientes
+CRUDO: ''
+LLAMADAS: []
+TEXTO: '(El modelo no produjo una respuesta valida.)'
+REINTENTO: True
+
+ENTRADA: Convierte 5000 XYZ a pesos
+CRUDO: ''
+LLAMADAS: []
+TEXTO: '(El modelo no produjo una respuesta valida.)'
+REINTENTO: True
+
+ENTRADA: Evalua el riesgo de la empresa E-03
+CRUDO: '<tool_call>\n{"name": "banderas_riesgo", "arguments": {"empresa_id": "E-03"}}\n</tool_call>'
+LLAMADAS: [{'name': 'banderas_riesgo', 'args': {'empresa_id': 'E-03'}, 'id': 'cead2d807', 'type': 'tool_call'}]
+TEXTO: ''
+REINTENTO: False

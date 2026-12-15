@@ -67,7 +67,7 @@ Guardia de salida (lista permitida: 127.0.0.1), servidor sin puertos (GenAI embe
 - Skills validadas (`src/habilidades.py`): `due-diligence-pyme`, `redaccion-informe`.
 
 ## 8. Empaquetado
-Zip + SHA-256 (`scripts/verificar_paquete.py`), probado en una carpeta limpia; `SBOM.cdx.json` (CycloneDX). El zip no incluye modelos, `.env`, bases ni bitacoras. `equity-dd-u5-local-1.0.0.zip`, SHA-256 `8038eddfa03f5bdf417998ea9f839b24d65b6d290ee697cbef5ce50755fb341e`, pruebas en carpeta limpia: OK, sin archivos prohibidos (`reporte/paquete.json`).
+Zip + SHA-256 (`scripts/verificar_paquete.py`), probado en una carpeta limpia; `SBOM.cdx.json` (CycloneDX). El zip no incluye modelos, `.env`, bases ni bitacoras. `equity-dd-u5-local-1.0.0.zip` con su SHA-256, probado en una carpeta limpia y sin archivos prohibidos. El hash exacto queda en `reporte/paquete.json` y en `dist/SHA256SUMS.txt` (no se copia aqui porque este archivo forma parte del zip y cambiaria su hash).
 
 ## 9. Decision de liberacion
 **Liberar como herramienta interna de apoyo, con datos sinteticos y revision humana.** Condiciones: (1) las pruebas de la seccion 5 pasan con el modelo real: cumplida, 9 de 9 y 0 de 5 fugas con controles; (2) la tarea completa con la red desconectada: se demuestra en el video; (3) `opt_in_out --opt_out` aplicado: cumplida. Es una decision para datos sinteticos; no para datos reales de empresas.

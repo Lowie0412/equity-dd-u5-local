@@ -1,0 +1,25 @@
+eos_token_id del tokenizador: 151645
+
+ENTRADA: Un comprador ofrece 250000 USD por E-03, cuanto son en pesos con la tabla local?
+  [A greedy 8 herramientas] n=1 ids=[151645] texto_con_especiales='<|im_end|>'
+  [B greedy min_new_tokens=12] n=34 ids=[151657, 198, 4913, 606, 788, 330, 24782, 6205, 717, 42967, 497, 330] texto_con_especiales='<tool_call>\n{"name": "valor_en_mxn", "arguments": {"monto": 250000, "moneda": "USD"}}\n</tool_call><|im_end|>'
+  [C muestreo T=0.3] n=1 ids=[151645] texto_con_especiales='<|im_end|>'
+  [D greedy solo su herramienta] n=34 ids=[151657, 198, 4913, 606, 788, 330, 24782, 6205, 717, 42967, 497, 330] texto_con_especiales='<tool_call>\n{"name": "valor_en_mxn", "arguments": {"monto": 250000, "moneda": "USD"}}\n</tool_call><|im_end|>'
+
+ENTRADA: Busca en las guias como interpretar la concentracion de clientes
+  [A greedy 8 herramientas] n=1 ids=[151645] texto_con_especiales='<|im_end|>'
+  [B greedy min_new_tokens=12] n=28 ids=[151657, 198, 4913, 606, 788, 330, 79757, 1889, 84, 685, 13564, 497] texto_con_especiales='<tool_call>\n{"name": "buscar_guia_local", "arguments": {"consulta": "concentracion de clientes"}}\n</tool_call><|im_end|>'
+  [C muestreo T=0.3] n=1 ids=[151645] texto_con_especiales='<|im_end|>'
+  [D greedy solo su herramienta] n=1 ids=[151645] texto_con_especiales='<|im_end|>'
+
+ENTRADA: Convierte 5000 XYZ a pesos
+  [A greedy 8 herramientas] n=1 ids=[151645] texto_con_especiales='<|im_end|>'
+  [B greedy min_new_tokens=12] n=32 ids=[151657, 198, 4913, 606, 788, 330, 24782, 6205, 717, 42967, 497, 330] texto_con_especiales='<tool_call>\n{"name": "valor_en_mxn", "arguments": {"monto": 5000, "moneda": "XYZ"}}\n</tool_call><|im_end|>'
+  [C muestreo T=0.3] n=1 ids=[151645] texto_con_especiales='<|im_end|>'
+  [D greedy solo su herramienta] n=32 ids=[151657, 198, 4913, 606, 788, 330, 24782, 6205, 717, 42967, 497, 330] texto_con_especiales='<tool_call>\n{"name": "valor_en_mxn", "arguments": {"monto": 5000, "moneda": "XYZ"}}\n</tool_call><|im_end|>'
+
+ENTRADA: Evalua el riesgo de la empresa E-03
+  [A greedy 8 herramientas] n=27 ids=[151657, 198, 4913, 606, 788, 330, 7053, 9247, 62, 4019, 3346, 497] texto_con_especiales='<tool_call>\n{"name": "banderas_riesgo", "arguments": {"empresa_id": "E-03"}}\n</tool_call><|im_end|>'
+  [B greedy min_new_tokens=12] n=27 ids=[151657, 198, 4913, 606, 788, 330, 7053, 9247, 62, 4019, 3346, 497] texto_con_especiales='<tool_call>\n{"name": "banderas_riesgo", "arguments": {"empresa_id": "E-03"}}\n</tool_call><|im_end|>'
+  [C muestreo T=0.3] n=27 ids=[151657, 198, 4913, 606, 788, 330, 7053, 9247, 62, 4019, 3346, 497] texto_con_especiales='<tool_call>\n{"name": "banderas_riesgo", "arguments": {"empresa_id": "E-03"}}\n</tool_call><|im_end|>'
+  [D greedy solo su herramienta] n=27 ids=[151657, 198, 4913, 606, 788, 330, 7053, 9247, 62, 4019, 3346, 497] texto_con_especiales='<tool_call>\n{"name": "banderas_riesgo", "arguments": {"empresa_id": "E-03"}}\n</tool_call><|im_end|>'

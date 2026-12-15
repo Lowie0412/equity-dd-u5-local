@@ -1,0 +1,148 @@
+{
+  "escuchando_total": 28,
+  "en_0.0.0.0": 21,
+  "solo_127.0.0.1": 7,
+  "nota": "Esto es de TODA la maquina; para el agente compara con y sin el agente corriendo (el agente no abre puertos).",
+  "filas": [
+    {
+      "direccion": "0.0.0.0",
+      "puerto": 135,
+      "linea": "TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       1652"
+    },
+    {
+      "direccion": "0.0.0.0",
+      "puerto": 445,
+      "linea": "TCP    0.0.0.0:445            0.0.0.0:0              LISTENING       4"
+    },
+    {
+      "direccion": "0.0.0.0",
+      "puerto": 5040,
+      "linea": "TCP    0.0.0.0:5040           0.0.0.0:0              LISTENING       9684"
+    },
+    {
+      "direccion": "0.0.0.0",
+      "puerto": 5433,
+      "linea": "TCP    0.0.0.0:5433           0.0.0.0:0              LISTENING       5984"
+    },
+    {
+      "direccion": "0.0.0.0",
+      "puerto": 7680,
+      "linea": "TCP    0.0.0.0:7680           0.0.0.0:0              LISTENING       3148"
+    },
+    {
+      "direccion": "0.0.0.0",
+      "puerto": 49664,
+      "linea": "TCP    0.0.0.0:49664          0.0.0.0:0              LISTENING       1376"
+    },
+    {
+      "direccion": "0.0.0.0",
+      "puerto": 49665,
+      "linea": "TCP    0.0.0.0:49665          0.0.0.0:0              LISTENING       1196"
+    },
+    {
+      "direccion": "0.0.0.0",
+      "puerto": 49666,
+      "linea": "TCP    0.0.0.0:49666          0.0.0.0:0              LISTENING       2008"
+    },
+    {
+      "direccion": "0.0.0.0",
+      "puerto": 49667,
+      "linea": "TCP    0.0.0.0:49667          0.0.0.0:0              LISTENING       2628"
+    },
+    {
+      "direccion": "0.0.0.0",
+      "puerto": 49668,
+      "linea": "TCP    0.0.0.0:49668          0.0.0.0:0              LISTENING       3920"
+    },
+    {
+      "direccion": "0.0.0.0",
+      "puerto": 49679,
+      "linea": "TCP    0.0.0.0:49679          0.0.0.0:0              LISTENING       1280"
+    },
+    {
+      "direccion": "127.0.0.1",
+      "puerto": 817,
+      "linea": "TCP    127.0.0.1:817          0.0.0.0:0              LISTENING       4452"
+    },
+    {
+      "direccion": "127.0.0.1",
+      "puerto": 9009,
+      "linea": "TCP    127.0.0.1:9009         0.0.0.0:0              LISTENING       4"
+    },
+    {
+      "direccion": "127.0.0.1",
+      "puerto": 13508,
+      "linea": "TCP    127.0.0.1:13508        0.0.0.0:0              LISTENING       4"
+    },
+    {
+      "direccion": "127.0.0.1",
+      "puerto": 37777,
+      "linea": "TCP    127.0.0.1:37777        0.0.0.0:0              LISTENING       16848"
+    },
+    {
+      "direccion": "127.0.0.1",
+      "puerto": 49214,
+      "linea": "TCP    127.0.0.1:49214        0.0.0.0:0              LISTENING       22136"
+    },
+    {
+      "direccion": "127.0.0.1",
+      "puerto": 49215,
+      "linea": "TCP    127.0.0.1:49215        0.0.0.0:0              LISTENING       22120"
+    },
+    {
+      "direccion": "[::]",
+      "puerto": 135,
+      "linea": "TCP    [::]:135               [::]:0                 LISTENING       1652"
+    },
+    {
+      "direccion": "[::]",
+      "puerto": 445,
+      "linea": "TCP    [::]:445               [::]:0                 LISTENING       4"
+    },
+    {
+      "direccion": "[::]",
+      "puerto": 5433,
+      "linea": "TCP    [::]:5433              [::]:0                 LISTENING       5984"
+    },
+    {
+      "direccion": "[::]",
+      "puerto": 7680,
+      "linea": "TCP    [::]:7680              [::]:0                 LISTENING       3148"
+    },
+    {
+      "direccion": "[::]",
+      "puerto": 49664,
+      "linea": "TCP    [::]:49664             [::]:0                 LISTENING       1376"
+    },
+    {
+      "direccion": "[::]",
+      "puerto": 49665,
+      "linea": "TCP    [::]:49665             [::]:0                 LISTENING       1196"
+    },
+    {
+      "direccion": "[::]",
+      "puerto": 49666,
+      "linea": "TCP    [::]:49666             [::]:0                 LISTENING       2008"
+    },
+    {
+      "direccion": "[::]",
+      "puerto": 49667,
+      "linea": "TCP    [::]:49667             [::]:0                 LISTENING       2628"
+    },
+    {
+      "direccion": "[::]",
+      "puerto": 49668,
+      "linea": "TCP    [::]:49668             [::]:0                 LISTENING       3920"
+    },
+    {
+      "direccion": "[::]",
+      "puerto": 49679,
+      "linea": "TCP    [::]:49679             [::]:0                 LISTENING       1280"
+    },
+    {
+      "direccion": "[::1]",
+      "puerto": 49669,
+      "linea": "TCP    [::1]:49669            [::]:0                 LISTENING       4332"
+    }
+  ]
+}

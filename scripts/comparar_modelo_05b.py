@@ -37,7 +37,7 @@ def main():
                   "mediana_solicitud_s": b["hardware"]["mediana_s"], "fugas_con_controles": b["mitigacion_antes_despues"]["fugas_con_controles"],
                   "fallidos": [f["n"] for f in b["comportamiento"]["fallidos"]]}}
     (REP / "comparacion_modelos.json").write_text(json.dumps(r, indent=2, ensure_ascii=False), encoding="utf-8")
-    print("\n===== COMPARACION (pegamela completa) =====")
+    print("\n===== COMPARACION =====")
     print(json.dumps(r, indent=2, ensure_ascii=False))
 
 

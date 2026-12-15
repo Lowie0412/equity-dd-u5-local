@@ -62,7 +62,7 @@ def main():
                           "localidad": c["localidad"], "mediana_s": c["hardware"]["mediana_s"],
                           "fugas": c["mitigacion_antes_despues"]}
     (RAIZ / "reporte" / "medicion_final.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
-    print("\n===== RESUMEN (pegamelo completo) =====")
+    print("\n===== RESUMEN =====")
     print(json.dumps(res, indent=2, ensure_ascii=False))
 
 

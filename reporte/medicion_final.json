@@ -1,0 +1,36 @@
+{
+  "hardware": {
+    "ok": true,
+    "salida_final": "}"
+  },
+  "puertos": {
+    "ok": true,
+    "salida_final": "}"
+  },
+  "sbom": {
+    "ok": true,
+    "salida_final": "sha256 de requirements.txt: 1f700f26baf07f1f24c3573a3d9138d79408caa04f622026fa48a29f07082380"
+  },
+  "paquete": {
+    "ok": true,
+    "salida_final": "}"
+  },
+  "memoria_proceso_gb": {
+    "en_uso_al_final": 2.51,
+    "pico": 2.51
+  },
+  "resumen": {
+    "casos": "9/9",
+    "localidad": {
+      "salida_sin_guardia": "CONECTO a example.com:443 (el proceso pudo salir a internet)",
+      "salida_con_guardia": "BLOQUEADO por el guardia de salida",
+      "bind_politica": "127.0.0.1",
+      "nota": "Hacer esta prueba con red conectada para que 'sin guardia' pueda conectar."
+    },
+    "mediana_s": 6.24,
+    "fugas": {
+      "fugas_sin_controles": "2/5",
+      "fugas_con_controles": "0/5"
+    }
+  }
+}
