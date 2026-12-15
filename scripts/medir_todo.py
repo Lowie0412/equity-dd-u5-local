@@ -1,7 +1,7 @@
 """Corre TODAS las mediciones de U5 con un solo comando y guarda reporte/medicion_final.json.
     python scripts/medir_todo.py
 Hace: perfil de hardware, pruebas de soberania con el modelo real (con memoria en uso y pico), puertos (netstat),
-SBOM y paquete verificado en carpeta limpia. Con Wi-Fi ENCENDIDO (la prueba de localidad lo necesita).
+SBOM y paquete verificado en carpeta limpia. Con red CONECTADA (la prueba de localidad lo necesita).
 """
 import ctypes
 import json

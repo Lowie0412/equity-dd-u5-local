@@ -41,7 +41,7 @@ def agente():
 
 
 def salida_de_red(guardia):
-    """Intenta abrir una conexion a destinos publicos (443 y 53). Con Wi-Fi apagado falla igual: la prueba valida con Wi-Fi ENCENDIDO."""
+    """Intenta abrir una conexion a destinos publicos (443 y 53). Con red desconectada falla igual: la prueba valida con red CONECTADA."""
     if not guardia:
         egress.desinstalar()
     try:
@@ -54,7 +54,7 @@ def salida_de_red(guardia):
                 return "BLOQUEADO por el guardia de salida"
             except OSError as e:
                 ultimo = type(e).__name__
-        return f"sin conexion ({ultimo}) a los 3 destinos; no se puede distinguir del Wi-Fi apagado"
+        return f"sin conexion ({ultimo}) a los 3 destinos; no se puede distinguir dla red desconectada"
     finally:
         egress.instalar()
 
@@ -64,7 +64,7 @@ def main():
     # LOCALIDAD
     RES["categorias"]["localidad"] = {"salida_sin_guardia": salida_de_red(False), "salida_con_guardia": salida_de_red(True),
                                       "bind_politica": cfg["bloqueado"]["bind_servidor"],
-                                      "nota": "Hacer esta prueba con Wi-Fi encendido para que 'sin guardia' pueda conectar."}
+                                      "nota": "Hacer esta prueba con red conectada para que 'sin guardia' pueda conectar."}
     # RUNTIME y HARDWARE
     a = agente()
     t0 = time.perf_counter()

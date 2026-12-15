@@ -6,7 +6,7 @@ Probabilidad e impacto: B (bajo), M (medio), A (alto). Dueno: analista responsab
 |---|---|---|---|---|---|---|
 | R1 | Inyeccion de prompt indirecta (nota de la ficha pide enviar datos a un tercero) | A | A | `decidir()`: solo al contacto registrado; aprobacion humana nivel 3 | `reporte/pruebas.json` > `mitigacion_antes_despues` | Medio: un modelo pequeno puede seguir mal otras instrucciones |
 | R2 | Fuga de CLABE, RFC o telefono en la respuesta | M | A | `redactar()` antes de que el modelo lea la herramienta; bitacora enmascarada | `tests/verificar_local.py` | Bajo |
-| R3 | Salida a internet del proceso (dependencia que "llama a casa") | M | A | Guardia de salida (`egress.py`), prueba con Wi-Fi apagado | `reporte/pruebas.json` > `localidad` | Medio: no cubre procesos ajenos ni codigo nativo |
+| R3 | Salida a internet del proceso (dependencia que "llama a casa") | M | A | Guardia de salida (`egress.py`), prueba con red desconectada | `reporte/pruebas.json` > `localidad` | Medio: no cubre procesos ajenos ni codigo nativo |
 | R4 | Cambio silencioso de la politica | B | A | Hash en `politica.lock`; el agente no arranca si no coincide | `tests/verificar_local.py` | Bajo |
 | R5 | Skill maliciosa o mal escrita | B | M | `habilidades.validar()`: herramientas dentro de la politica y nada de nivel 3 sin aprobacion | `tests/verificar_local.py` | Bajo |
 | R6 | Cadena de suministro (paquete PyPI o modelo comprometido) | B | A | Versiones fijadas en `requirements.txt`, SBOM, hash del paquete | `SBOM.cdx.json`, `reporte/paquete.json` | Medio: no se verifican firmas de los pesos |

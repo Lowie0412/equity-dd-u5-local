@@ -2,7 +2,7 @@
 
 Agente de primera revision de PyMEs en venta (Equity) que usa un **modelo de lenguaje local** (Qwen2.5-1.5B-Instruct INT4 con OpenVINO GenAI). No usa llaves, cuentas ni servicios en linea para operar. Todos los datos son **sinteticos** (empresas, RFC, CLABE y facturas inventadas).
 
-**Afirmacion de localidad (precisa):** el agente es *local-first y capaz de operar sin conexion*: el modelo, las herramientas, la memoria y la bitacora viven en esta maquina y una vez instalado funciona con el Wi-Fi apagado. **No** afirmamos "100 % privado": ver [SOVEREIGNTY.md](SOVEREIGNTY.md) para lo que si sale de la maquina (solo en la instalacion) y lo que no probamos.
+**Afirmacion de localidad (precisa):** el agente es *local-first y capaz de operar sin conexion*: el modelo, las herramientas, la memoria y la bitacora viven en esta maquina y una vez instalado funciona con la red desconectada. **No** afirmamos "100 % privado": ver [SOVEREIGNTY.md](SOVEREIGNTY.md) para lo que si sale de la maquina (solo en la instalacion) y lo que no probamos.
 
 Documentos: [HARDWARE_PLAN.md](HARDWARE_PLAN.md) | [SOVEREIGNTY.md](SOVEREIGNTY.md) | [RIESGOS.md](RIESGOS.md) | [SBOM.cdx.json](SBOM.cdx.json)
 
@@ -50,7 +50,7 @@ python scripts/puertos.py               # netstat: puertos en escucha, reporte/p
 python scripts/sbom.py                  # SBOM.cdx.json
 python scripts/verificar_paquete.py     # zip + SHA-256 + pruebas en carpeta limpia
 ```
-Para la prueba "Wi-Fi apagado": ejecutar `python src/main.py --tarea` con el Wi-Fi desactivado y comprobar que termina.
+Para la prueba "red desconectada": ejecutar `python src/main.py --tarea` con la red desconectada (cable LAN o Wi-Fi) y comprobar que termina.
 
 ## Estructura
 ```
@@ -72,7 +72,7 @@ logs/       auditoria.jsonl (generado, no se versiona)
 - **Aprobacion humana** para enviar informes y filtrado de datos personales antes de que el modelo los lea.
 
 ## Capturas de respaldo
-Las capturas de la demo (Administrador de tareas, `netstat`, Wi-Fi apagado, tabla de pruebas) estan en `docs/capturas/` y en el reporte.
+Las capturas de la demo (Administrador de tareas, `netstat`, red desconectada, tabla de pruebas) estan en `docs/capturas/` y en el reporte.
 
 ## Licencias y modelo
 Codigo del curso. El modelo Qwen2.5-1.5B-Instruct tiene su propia licencia (ver su model card). El repositorio **no** incluye pesos, `.env`, bases ni bitacoras con datos.

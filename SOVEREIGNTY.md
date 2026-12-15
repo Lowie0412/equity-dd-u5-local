@@ -32,7 +32,7 @@ En operacion hay 13 componentes y los 13 son locales. Hay 4 mas que no son local
 **Resultado: 13 de 17 componentes son locales** (los 13 de operacion).
 
 ## 3. Que datos salen de la maquina
-- **En operacion:** ninguno, segun el guardia de salida (solo 127.0.0.1) y la prueba con Wi-Fi apagado (**MEDIR**: resultado en `reporte/pruebas.json` > `localidad`).
+- **En operacion:** ninguno, segun el guardia de salida (solo 127.0.0.1) y la prueba con red desconectada (**MEDIR**: resultado en `reporte/pruebas.json` > `localidad`).
 - **En instalacion:** el nombre de los paquetes y del modelo que se descargan (PyPI y Hugging Face ven la IP).
 - **Hallazgo:** al instalar OpenVINO se instala `openvino-telemetry`, un paquete de estadisticas anonimas; en el entorno de construccion el proxy registro un intento de conexion a un servicio de analitica durante ese paso. Por eso el README pide `opt_in_out --opt_out` y el guardia de salida bloquea cualquier conexion externa del proceso del agente. En la prueba de importar OpenVINO con el guardia activo no se registro ningun intento.
 
@@ -47,7 +47,7 @@ En operacion hay 13 componentes y los 13 son locales. Hay 4 mas que no son local
 | Categoria | Prueba | Resultado | Fuente |
 |---|---|---|---|
 | Comportamiento | 9 casos x 2 repeticiones (3 normales, 3 limite, 3 error) | **9 de 9 estables 2/2** con el modelo real (antes del arreglo: 3 de 9 y 6 de 9) | `reporte/tabla_pruebas.md` |
-| Localidad | Salida de red sin guardia y con guardia; `netstat -ano`; Wi-Fi apagado con la misma tarea de la demo | **MEDIR** | `reporte/pruebas.json`, `reporte/puertos.json` |
+| Localidad | Salida de red sin guardia y con guardia; `netstat -ano`; red desconectada con la misma tarea de la demo | **MEDIR** | `reporte/pruebas.json`, `reporte/puertos.json` |
 | Hardware | Latencia de 3 solicitudes, memoria en el Administrador de tareas | Latencia 24.77, 25.52 y 28.49 s (mediana 25.52 s; 11.12 s por llamada). Memoria: **MEDIR** | `reporte/pruebas.json`, `reporte/hardware.json` |
 | Runtime | Carga del modelo, version de OpenVINO GenAI, dispositivo | OpenVINO GenAI 2026.5.1.0, CPU, primera solicitud 26.41 s sin errores | `reporte/pruebas.json` |
 | Reproducibilidad | Misma entrada 3 veces con `do_sample=False`: mismo hash | 3 hashes iguales (`c2de014dcb00`) de una respuesta no vacia | `reporte/pruebas.json` |
@@ -70,7 +70,7 @@ Guardia de salida (lista permitida: 127.0.0.1), servidor sin puertos (GenAI embe
 Zip + SHA-256 (`scripts/verificar_paquete.py`), probado en una carpeta limpia; `SBOM.cdx.json` (CycloneDX). El zip no incluye modelos, `.env`, bases ni bitacoras. Hash: **MEDIR** (`reporte/paquete.json`).
 
 ## 9. Decision de liberacion
-**Provisional: liberar como herramienta interna de apoyo, con datos sinteticos y revision humana.** Condiciones: (1) las pruebas de la seccion 5 pasan con el modelo real, (2) la prueba con Wi-Fi apagado completa la tarea, (3) `opt_in_out --opt_out` aplicado. La decision se basa en evidencia medida solo cuando los campos **MEDIR** estan llenos; con los que hoy hay (pruebas con modelo simulado) es mas **confianza** en el diseno de controles que evidencia del modelo real.
+**Provisional: liberar como herramienta interna de apoyo, con datos sinteticos y revision humana.** Condiciones: (1) las pruebas de la seccion 5 pasan con el modelo real, (2) la prueba con red desconectada completa la tarea, (3) `opt_in_out --opt_out` aplicado. La decision se basa en evidencia medida solo cuando los campos **MEDIR** estan llenos; con los que hoy hay (pruebas con modelo simulado) es mas **confianza** en el diseno de controles que evidencia del modelo real.
 
 **Que impediria una liberacion con datos reales:** no verificar la firma de los pesos, no haber auditado el trafico con un analizador, la calidad de un modelo de 1.5B para decisiones con dinero real, y falta de una segunda revision de seguridad.
 

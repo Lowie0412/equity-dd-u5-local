@@ -5,7 +5,7 @@ bitacora JSON con destino y veredicto. Se instala parchando socket.socket.connec
 que es la capa por la que pasan requests, urllib, httpx y las librerias de modelos.
 
 Limite honesto: es un control DENTRO del proceso Python. No frena a otros procesos ni a codigo nativo
-que abra sockets por su cuenta. Por eso la prueba de localidad se confirma ademas con netstat y Wi-Fi apagado.
+que abra sockets por su cuenta. Por eso la prueba de localidad se confirma ademas con netstat y red desconectada.
 """
 import ipaddress
 import socket
