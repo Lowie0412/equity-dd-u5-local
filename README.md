@@ -74,7 +74,7 @@ logs/       auditoria.jsonl (generado, no se versiona)
 - **Aprobacion humana** para enviar informes y filtrado de datos personales antes de que el modelo los lea.
 
 ## Capturas de respaldo
-Las capturas de la demo (Administrador de tareas, `netstat`, red desconectada, tabla de pruebas) estan en `docs/capturas/` y en el reporte.
+Tres capturas de la demo (Administrador de tareas, red desconectada y `netstat`) estan en `docs/capturas/`; la tabla de pruebas esta en `reporte/tabla_pruebas.md`.
 
 ## Licencias y modelo
 Codigo del curso. El modelo Qwen2.5-1.5B-Instruct tiene su propia licencia (ver su model card). El repositorio **no** incluye pesos, `.env`, bases ni bitacoras con datos.
