@@ -5,10 +5,10 @@
       "salida_sin_guardia": "CONECTO a example.com:443 (el proceso pudo salir a internet)",
       "salida_con_guardia": "BLOQUEADO por el guardia de salida",
       "bind_politica": "127.0.0.1",
-      "nota": "Hacer esta prueba con red conectada para que 'sin guardia' pueda conectar."
+      "nota": "La prueba se corre con la red conectada para que 'sin guardia' pueda conectar."
     },
     "runtime": {
-      "primera_solicitud_s": 16.26,
+      "primera_solicitud_s": 36.17,
       "error": null,
       "dispositivo": "CPU",
       "modelo": "modelos/qwen2.5-1.5b-instruct-int4-ov",
@@ -16,13 +16,13 @@
     },
     "hardware": {
       "latencia_solicitud_s": [
-        6.25,
-        6.21,
-        6.24
+        12.1,
+        10.34,
+        9.34
       ],
-      "mediana_s": 6.24,
+      "mediana_s": 10.34,
       "llamadas_al_modelo": 8,
-      "mediana_por_llamada_s": 5.04
+      "mediana_por_llamada_s": 8.02
     },
     "comportamiento": {
       "pasaron": 9,
