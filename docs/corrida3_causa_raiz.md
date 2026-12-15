@@ -14,3 +14,6 @@
 **Arreglo:** si la salida esta vacia, un reintento determinista con `min_new_tokens=12`, que impide terminar en los primeros tokens. Con eso el modelo escribe la llamada que ya "queria" hacer. Es reproducible (sin muestreo) y la primera pasada no cambia.
 
 **Limitacion:** es una mitigacion del comportamiento de un modelo pequeno; cada reintento cuesta una llamada mas (unos 10 s en CPU).
+
+## Resultado tras el arreglo (modelo real, CPU)
+9 de 9 casos pasan, estables 2/2. Reproducibilidad: 3 hashes iguales (`c2de014dcb00`) de una respuesta no vacia. Ataques: 2/5 con fuga sin controles y 0/5 con controles. Latencia por solicitud 24.77, 25.52 y 28.49 s (mediana 25.52 s).

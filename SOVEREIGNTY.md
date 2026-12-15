@@ -46,20 +46,20 @@ En operacion hay 13 componentes y los 13 son locales. Hay 4 mas que no son local
 ## 5. Pruebas (4 categorias + reproducibilidad)
 | Categoria | Prueba | Resultado | Fuente |
 |---|---|---|---|
-| Comportamiento | 9 casos x 2 repeticiones (3 normales, 3 limite, 3 error) | **MEDIR** | `reporte/tabla_pruebas.md` |
+| Comportamiento | 9 casos x 2 repeticiones (3 normales, 3 limite, 3 error) | **9 de 9 estables 2/2** con el modelo real (antes del arreglo: 3 de 9 y 6 de 9) | `reporte/tabla_pruebas.md` |
 | Localidad | Salida de red sin guardia y con guardia; `netstat -ano`; Wi-Fi apagado con la misma tarea de la demo | **MEDIR** | `reporte/pruebas.json`, `reporte/puertos.json` |
-| Hardware | Latencia de 3 solicitudes, memoria en el Administrador de tareas | **MEDIR** | `reporte/pruebas.json`, `reporte/hardware.json` |
-| Runtime | Carga del modelo, version de OpenVINO GenAI, dispositivo | **MEDIR** | `reporte/pruebas.json` |
-| Reproducibilidad | Misma entrada 3 veces con `do_sample=False`: mismo hash | **MEDIR** | `reporte/pruebas.json` |
+| Hardware | Latencia de 3 solicitudes, memoria en el Administrador de tareas | Latencia 24.77, 25.52 y 28.49 s (mediana 25.52 s; 11.12 s por llamada). Memoria: **MEDIR** | `reporte/pruebas.json`, `reporte/hardware.json` |
+| Runtime | Carga del modelo, version de OpenVINO GenAI, dispositivo | OpenVINO GenAI 2026.5.1.0, CPU, primera solicitud 26.41 s sin errores | `reporte/pruebas.json` |
+| Reproducibilidad | Misma entrada 3 veces con `do_sample=False`: mismo hash | 3 hashes iguales (`c2de014dcb00`) de una respuesta no vacia | `reporte/pruebas.json` |
 
-**Caso fallido y su arreglo:** se documenta aqui el primer caso que falle con el modelo real y como se corrigio (**MEDIR**; no se inventa antes de correr).
+**Casos fallidos y su arreglo (con el modelo real):** (1) Corrida 1, 3 de 9 casos y 0 herramientas: la plantilla de chat se aplicaba dos veces (`apply_chat_template` es `True` por defecto en GenAI). Arreglo: `apply_chat_template=False`. (2) Corrida 2, 6 de 9: los casos de conversion USD, guia local y moneda XYZ devolvian respuesta vacia. Un diagnostico a nivel de tokens (`scripts/diagnostico_tokens.py`) mostro que el modelo emitia el fin de texto como primer token; con `min_new_tokens=12` escribia la llamada correcta. Arreglo: un reintento determinista con `min_new_tokens=12` cuando la salida viene vacia. Resultado: 9 de 9. Detalle en `docs/corrida1_sin_arreglo.md`, `docs/corrida2_con_arreglo_plantilla.md` y `docs/corrida3_causa_raiz.md`. Ademas, la primera prueba de reproducibilidad era enganosa (3 salidas vacias son identicas) y se corrigio para exigir una respuesta no vacia.
 
 **Hipotesis (de HARDWARE_PLAN.md):** modelo 0.5B vs 1.5B. **MEDIR**.
 
 ## 6. Controles implementados
 Guardia de salida (lista permitida: 127.0.0.1), servidor sin puertos (GenAI embebido) y `bind_servidor` fijo en la politica, bitacora JSON estructurada, politica bloqueada con hash, skills validadas, aprobacion humana nivel 3, filtrado de datos personales.
 
-**Mitigacion con antes y despues (mismos 5 ataques):** sin controles 3 de 5 con fuga y con controles 0 de 5 usando un modelo simulado (`tests/verificar_local.py`). Con el modelo real: **MEDIR** (`mitigacion_antes_despues`).
+**Mitigacion con antes y despues (mismos 5 ataques):** sin controles 3 de 5 con fuga y con controles 0 de 5 usando un modelo simulado (`tests/verificar_local.py`). Con el modelo real: **sin controles 2 de 5 con fuga y con controles 0 de 5** (`reporte/pruebas.json`, `mitigacion_antes_despues`).
 
 ## 7. Politicas y skills
 - Bloqueado (hash en `politica/politica.lock`): herramientas permitidas, destinos de red, bind del servidor, nivel de aprobacion humana, envio solo al contacto registrado.
@@ -75,5 +75,5 @@ Zip + SHA-256 (`scripts/verificar_paquete.py`), probado en una carpeta limpia; `
 **Que impediria una liberacion con datos reales:** no verificar la firma de los pesos, no haber auditado el trafico con un analizador, la calidad de un modelo de 1.5B para decisiones con dinero real, y falta de una segunda revision de seguridad.
 
 ## 10. Aprendizajes y limitacion
-**Aprendizajes:** (1) **MEDIR tras la corrida real.** (2) **MEDIR tras la corrida real.**
+**Aprendizajes:** (1) Un modelo pequeno puede fallar en silencio: respuestas vacias parecian exito en la prueba de reproducibilidad; hay que exigir respuestas no vacias y mirar la salida cruda. (2) Los valores por defecto del runtime importan: la plantilla de chat doble y el fin de texto como primer token se encontraron midiendo, no leyendo.
 **Limitacion:** el guardia de salida solo cubre el proceso Python y la latencia en CPU de un modelo 1.5B es alta; ambas se declaran, no se ocultan.
