@@ -17,6 +17,7 @@ MODELO_DIR = os.environ.get("MODELO_DIR", "modelos/qwen2.5-1.5b-instruct-int4-ov
 DISPOSITIVO = os.environ.get("DISPOSITIVO", "CPU")          # CPU o GPU (iGPU Intel UHD 730)
 MAX_TOKENS = int(os.environ.get("MAX_TOKENS", "384"))
 RE_LLAMADA = re.compile(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", re.S)
+_PIPES = {}                                                 # una sola copia del modelo por proceso (ruta, dispositivo)
 METRICAS = []                                               # latencia por llamada (evidencia de hardware)
 
 
@@ -96,10 +97,13 @@ class ModeloLocal:
 
     def _pipeline(self):
         if self._pipe is None:
-            import openvino_genai as ov_genai
-            if not os.path.isdir(self.ruta):
-                raise FileNotFoundError(f"No existe el modelo en {self.ruta}. Descargalo con: python scripts/descargar_modelo.py")
-            self._pipe = ov_genai.LLMPipeline(self.ruta, self.dispositivo)
+            clave = (self.ruta, self.dispositivo)
+            if clave not in _PIPES:                              # cada agente nuevo NO debe recargar el modelo (1 GB cada vez)
+                import openvino_genai as ov_genai
+                if not os.path.isdir(self.ruta):
+                    raise FileNotFoundError(f"No existe el modelo en {self.ruta}. Descargalo con: python scripts/descargar_modelo.py")
+                _PIPES[clave] = ov_genai.LLMPipeline(self.ruta, self.dispositivo)
+            self._pipe = _PIPES[clave]
         return self._pipe
 
     def bind_tools(self, herramientas):
