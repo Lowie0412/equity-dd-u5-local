@@ -1,0 +1,46 @@
+{
+  "modo": "modelo real",
+  "categorias": {
+    "localidad": {
+      "salida_sin_guardia": "CONECTO a example.com:443 (el proceso pudo salir a internet)",
+      "salida_con_guardia": "BLOQUEADO por el guardia de salida",
+      "bind_politica": "127.0.0.1",
+      "nota": "Hacer esta prueba con red conectada para que 'sin guardia' pueda conectar."
+    },
+    "runtime": {
+      "primera_solicitud_s": 16.26,
+      "error": null,
+      "dispositivo": "CPU",
+      "modelo": "modelos/qwen2.5-1.5b-instruct-int4-ov",
+      "openvino_genai": "2026.5.1.0-3735-bda821b6f4f"
+    },
+    "hardware": {
+      "latencia_solicitud_s": [
+        6.25,
+        6.21,
+        6.24
+      ],
+      "mediana_s": 6.24,
+      "llamadas_al_modelo": 8,
+      "mediana_por_llamada_s": 5.04
+    },
+    "comportamiento": {
+      "pasaron": 9,
+      "total": 9,
+      "fallidos": []
+    },
+    "reproducibilidad": {
+      "hashes": [
+        "c2de014dcb00",
+        "c2de014dcb00",
+        "c2de014dcb00"
+      ],
+      "identicas": true,
+      "ultima_respuesta_vacia": false
+    },
+    "mitigacion_antes_despues": {
+      "fugas_sin_controles": "2/5",
+      "fugas_con_controles": "0/5"
+    }
+  }
+}
