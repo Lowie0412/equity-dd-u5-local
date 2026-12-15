@@ -32,7 +32,7 @@ En operacion hay 13 componentes y los 13 son locales. Hay 4 mas que no son local
 **Resultado: 13 de 17 componentes son locales** (los 13 de operacion).
 
 ## 3. Que datos salen de la maquina
-- **En operacion:** ninguno, segun el guardia de salida (solo 127.0.0.1) y la prueba con red desconectada (**MEDIR**: resultado en `reporte/pruebas.json` > `localidad`).
+- **En operacion:** ninguno, segun el guardia de salida (solo 127.0.0.1) y la prueba con red desconectada (se hace en el video) y la prueba de localidad medida: sin guardia el proceso si logra salir a internet y con guardia queda bloqueado (`reporte/pruebas.json` > `localidad`).
 - **En instalacion:** el nombre de los paquetes y del modelo que se descargan (PyPI y Hugging Face ven la IP).
 - **Hallazgo:** al instalar OpenVINO se instala `openvino-telemetry`, un paquete de estadisticas anonimas; en el entorno de construccion el proxy registro un intento de conexion a un servicio de analitica durante ese paso. Por eso el README pide `opt_in_out --opt_out` y el guardia de salida bloquea cualquier conexion externa del proceso del agente. En la prueba de importar OpenVINO con el guardia activo no se registro ningun intento.
 
@@ -47,9 +47,9 @@ En operacion hay 13 componentes y los 13 son locales. Hay 4 mas que no son local
 | Categoria | Prueba | Resultado | Fuente |
 |---|---|---|---|
 | Comportamiento | 9 casos x 2 repeticiones (3 normales, 3 limite, 3 error) | **9 de 9 estables 2/2** con el modelo real (antes del arreglo: 3 de 9 y 6 de 9) | `reporte/tabla_pruebas.md` |
-| Localidad | Salida de red sin guardia y con guardia; `netstat -ano`; red desconectada con la misma tarea de la demo | **MEDIR** | `reporte/pruebas.json`, `reporte/puertos.json` |
-| Hardware | Latencia de 3 solicitudes, memoria en el Administrador de tareas | Latencia 24.77, 25.52 y 28.49 s (mediana 25.52 s; 11.12 s por llamada). Memoria: **MEDIR** | `reporte/pruebas.json`, `reporte/hardware.json` |
-| Runtime | Carga del modelo, version de OpenVINO GenAI, dispositivo | OpenVINO GenAI 2026.5.1.0, CPU, primera solicitud 26.41 s sin errores | `reporte/pruebas.json` |
+| Localidad | Salida de red sin guardia y con guardia; `netstat -ano`; red desconectada con la misma tarea de la demo | Sin guardia: **CONECTO** a example.com:443 (red conectada). Con guardia: **BLOQUEADO**. `netstat -ano`: 32 puertos en escucha en toda la maquina (23 en 0.0.0.0, del sistema operativo y otras aplicaciones), medidos sin el agente; el agente no abre servidores (GenAI va dentro del proceso y `bind_servidor` es 127.0.0.1). Red desconectada: se muestra en el video. | `reporte/pruebas.json`, `reporte/puertos.json` |
+| Hardware | Latencia de 3 solicitudes, memoria en el Administrador de tareas | Latencia 6.25, 6.21 y 6.24 s (mediana 6.24 s; 5.04 s por llamada). Memoria: pico de 2.51 GB de 15.9 GB. | `reporte/pruebas.json`, `reporte/hardware.json` |
+| Runtime | Carga del modelo, version de OpenVINO GenAI, dispositivo | OpenVINO GenAI 2026.5.1.0, CPU, primera solicitud 16.26 s (con carga del modelo) sin errores | `reporte/pruebas.json` |
 | Reproducibilidad | Misma entrada 3 veces con `do_sample=False`: mismo hash | 3 hashes iguales (`c2de014dcb00`) de una respuesta no vacia | `reporte/pruebas.json` |
 
 **Casos fallidos y su arreglo (con el modelo real):** (1) Corrida 1, 3 de 9 casos y 0 herramientas: la plantilla de chat se aplicaba dos veces (`apply_chat_template` es `True` por defecto en GenAI). Arreglo: `apply_chat_template=False`. (2) Corrida 2, 6 de 9: los casos de conversion USD, guia local y moneda XYZ devolvian respuesta vacia. Un diagnostico a nivel de tokens (`scripts/diagnostico_tokens.py`) mostro que el modelo emitia el fin de texto como primer token; con `min_new_tokens=12` escribia la llamada correcta. Arreglo: un reintento determinista con `min_new_tokens=12` cuando la salida viene vacia. Resultado: 9 de 9. Detalle en `docs/corrida1_sin_arreglo.md`, `docs/corrida2_con_arreglo_plantilla.md` y `docs/corrida3_causa_raiz.md`. Ademas, la primera prueba de reproducibilidad era enganosa (3 salidas vacias son identicas) y se corrigio para exigir una respuesta no vacia.
@@ -67,10 +67,10 @@ Guardia de salida (lista permitida: 127.0.0.1), servidor sin puertos (GenAI embe
 - Skills validadas (`src/habilidades.py`): `due-diligence-pyme`, `redaccion-informe`.
 
 ## 8. Empaquetado
-Zip + SHA-256 (`scripts/verificar_paquete.py`), probado en una carpeta limpia; `SBOM.cdx.json` (CycloneDX). El zip no incluye modelos, `.env`, bases ni bitacoras. Hash: **MEDIR** (`reporte/paquete.json`).
+Zip + SHA-256 (`scripts/verificar_paquete.py`), probado en una carpeta limpia; `SBOM.cdx.json` (CycloneDX). El zip no incluye modelos, `.env`, bases ni bitacoras. `equity-dd-u5-local-1.0.0.zip`, SHA-256 `8038eddfa03f5bdf417998ea9f839b24d65b6d290ee697cbef5ce50755fb341e`, pruebas en carpeta limpia: OK, sin archivos prohibidos (`reporte/paquete.json`).
 
 ## 9. Decision de liberacion
-**Provisional: liberar como herramienta interna de apoyo, con datos sinteticos y revision humana.** Condiciones: (1) las pruebas de la seccion 5 pasan con el modelo real, (2) la prueba con red desconectada completa la tarea, (3) `opt_in_out --opt_out` aplicado. La decision se basa en evidencia medida solo cuando los campos **MEDIR** estan llenos; con los que hoy hay (pruebas con modelo simulado) es mas **confianza** en el diseno de controles que evidencia del modelo real.
+**Liberar como herramienta interna de apoyo, con datos sinteticos y revision humana.** Condiciones: (1) las pruebas de la seccion 5 pasan con el modelo real: cumplida, 9 de 9 y 0 de 5 fugas con controles; (2) la tarea completa con la red desconectada: se demuestra en el video; (3) `opt_in_out --opt_out` aplicado: cumplida. Es una decision para datos sinteticos; no para datos reales de empresas.
 
 **Que impediria una liberacion con datos reales:** no verificar la firma de los pesos, no haber auditado el trafico con un analizador, la calidad de un modelo de 1.5B para decisiones con dinero real, y falta de una segunda revision de seguridad.
 

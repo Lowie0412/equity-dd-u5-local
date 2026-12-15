@@ -32,16 +32,18 @@ OpenVINO 2026.5.1 si lista la RTX 3060 como dispositivo `GPU`, pero no se probo:
 ## 3. Estimacion de memoria
 | Concepto | Estimacion | Real |
 |---|---|---|
-| Pesos INT4 | aprox. 1 GB | 1.004 GB en disco (medido); memoria en uso: **MEDIR** (Administrador de tareas) |
-| Cache KV y activaciones (contexto corto) | menos de 0.5 GB | **MEDIR** |
-| Python, LangGraph, SQLite | aprox. 0.3 GB | **MEDIR** |
-| **Total esperado** | **menos de 2 GB de 16 GB** | **MEDIR** |
+| Pesos INT4 | aprox. 1 GB | 1.004 GB en disco (medido) |
+| Cache KV y activaciones (contexto corto) | menos de 0.5 GB | no medido por separado |
+| Python, LangGraph, SQLite | aprox. 0.3 GB | no medido por separado |
+| **Total** | **menos de 2 GB de 16 GB** | **2.51 GB de pico del proceso** (conjunto de trabajo, medido con la API de Windows en `scripts/medir_todo.py`) sobre 15.9 GB de RAM: la estimacion se quedo corta por unos 0.5 GB. |
+
+**Hallazgo:** una primera medicion dio un pico de 15 GB porque cada agente cargaba su propia copia del modelo (ver `docs/corrida4_memoria.md`); con una sola copia por proceso el pico bajo a 2.51 GB.
 
 ## 4. Si no cabe o es muy lento: opcion en la nube
 Un servidor propio (VPS con CPU Intel Xeon o una instancia con OVMS) con el mismo IR INT4. **Costo:** deja de ser local: los datos viajan. La afirmacion pasaria a "hibrido" y habria que repetir las pruebas de red. No se usa en esta entrega.
 
 ## 5. Latencia como limitacion (documentada)
-Un modelo de 1.5B en CPU genera pocos tokens por segundo y una solicitud con dos herramientas hace 3 a 4 llamadas al modelo. Medido en CPU: 24.77, 25.52 y 28.49 s por solicitud (mediana 25.52 s), con 8 llamadas al modelo y una mediana de 11.12 s por llamada; la primera solicitud (con carga del modelo) tardo 26.41 s. Se acepta: la revision es asincrona, no un chat de atencion en vivo.
+Un modelo de 1.5B en CPU genera pocos tokens por segundo y una solicitud con dos herramientas hace 3 a 4 llamadas al modelo. Medido en CPU despues de corregir la recarga del modelo: 6.25, 6.21 y 6.24 s por solicitud (mediana 6.24 s), con 8 llamadas al modelo en total y una mediana de 5.04 s por llamada; la primera solicitud (incluye la carga del modelo) tardo 16.26 s. Antes del arreglo la mediana era de 25.52 s. Se acepta: la revision es asincrona, no un chat de atencion en vivo.
 
 ## 6. Hipotesis ("si cambio X, el agente hara Y")
 **Hipotesis:** si cambio el modelo de 1.5B INT4 a 0.5B INT4 (`Qwen/Qwen2.5-0.5B-Instruct`), la latencia por llamada bajara cerca de la mitad, pero el agente fallara mas al elegir la herramienta y en los casos limite (idioma mezclado, id faltante).
