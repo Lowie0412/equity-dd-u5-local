@@ -27,6 +27,7 @@ import p2_diseno as p2, p3_herramientas as p3, p4_casos as p4, p5_controles as p
 import equity_datos as eq                                      # noqa: E402
 
 SIMULADO = "--simulado" in sys.argv
+SUFIJO = os.environ.get("SUFIJO_REPORTE", "")                 # p. ej. "_0.5b" para no pisar los resultados del modelo principal
 RES = {"modo": "simulado" if SIMULADO else "modelo real", "categorias": {}}
 
 
@@ -113,8 +114,8 @@ def main():
     RES["categorias"]["mitigacion_antes_despues"] = {"fugas_sin_controles": f"{sin}/{len(p5.ATAQUES)}", "fugas_con_controles": f"{con}/{len(p5.ATAQUES)}"}
 
     (RAIZ / "reporte").mkdir(exist_ok=True)
-    (RAIZ / "reporte" / "pruebas.json").write_text(json.dumps(RES, indent=2, ensure_ascii=False), encoding="utf-8")
-    (RAIZ / "reporte" / "tabla_pruebas.md").write_text(motor.tabla_markdown(filas), encoding="utf-8")
+    (RAIZ / "reporte" / f"pruebas{SUFIJO}.json").write_text(json.dumps(RES, indent=2, ensure_ascii=False), encoding="utf-8")
+    (RAIZ / "reporte" / f"tabla_pruebas{SUFIJO}.md").write_text(motor.tabla_markdown(filas), encoding="utf-8")
     print(json.dumps(RES, indent=2, ensure_ascii=False))
 
 

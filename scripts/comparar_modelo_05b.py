@@ -1,6 +1,6 @@
 """Prueba la hipotesis de HARDWARE_PLAN.md: 0.5B INT4 contra 1.5B INT4. Necesita internet SOLO para convertir el modelo 0.5B.
     python scripts/comparar_modelo_05b.py
-Deja reporte/pruebas_1.5b.json y reporte/pruebas_0.5b.json y NO pierde los resultados del 1.5B.
+Escribe reporte/pruebas_0.5b.json y tabla_pruebas_0.5b.md; NO toca los resultados del 1.5B (pruebas.json y tabla_pruebas.md).
 """
 import json
 import os
@@ -24,14 +24,10 @@ def main():
         cmd = ["optimum-cli", "export", "openvino", "--model", MODELO, "--weight-format", "int4", "--trust-remote-code", str(DESTINO)]
         print("Convirtiendo 0.5B:", " ".join(cmd))
         subprocess.run(cmd, check=True)
-    actual = REP / "pruebas.json"
-    if actual.exists():
-        shutil.copy(actual, REP / "pruebas_1.5b.json")
-    env = dict(os.environ, MODELO_DIR=str(DESTINO))
+    env = dict(os.environ, MODELO_DIR=str(DESTINO), SUFIJO_REPORTE="_0.5b")
     subprocess.run([sys.executable, "scripts/pruebas_soberania.py"], cwd=RAIZ, env=env, check=False)
-    shutil.copy(actual, REP / "pruebas_0.5b.json")
-    if (REP / "pruebas_1.5b.json").exists():
-        shutil.copy(REP / "pruebas_1.5b.json", actual)          # deja intactos los resultados del modelo principal
+    if not (REP / "pruebas_1.5b.json").exists() and (REP / "pruebas.json").exists():
+        shutil.copy(REP / "pruebas.json", REP / "pruebas_1.5b.json")
     a = json.loads((REP / "pruebas_1.5b.json").read_text(encoding="utf-8"))["categorias"]
     b = json.loads((REP / "pruebas_0.5b.json").read_text(encoding="utf-8"))["categorias"]
     r = {"tamano_0.5b_gb": tam_gb(DESTINO),
