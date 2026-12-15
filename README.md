@@ -4,6 +4,8 @@ Agente de primera revision de PyMEs en venta (Equity) que usa un **modelo de len
 
 **Afirmacion de localidad (precisa):** el agente es *local-first y capaz de operar sin conexion*: el modelo, las herramientas, la memoria y la bitacora viven en esta maquina y una vez instalado funciona con la red desconectada. **No** afirmamos "100 % privado": ver [SOVEREIGNTY.md](SOVEREIGNTY.md) para lo que si sale de la maquina (solo en la instalacion) y lo que no probamos.
 
+**Video de la demostracion (5 a 8 min):** [video/Video_U5_Intel.mp4](video/Video_U5_Intel.mp4) y en YouTube (no listado): https://youtu.be/l9pHj--hpsk. La demo se ejecuta con `video/demo.ps1`.
+
 Documentos: [HARDWARE_PLAN.md](HARDWARE_PLAN.md) | [SOVEREIGNTY.md](SOVEREIGNTY.md) | [RIESGOS.md](RIESGOS.md) | [SBOM.cdx.json](SBOM.cdx.json)
 
 ## Requisitos
