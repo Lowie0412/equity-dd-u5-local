@@ -1,6 +1,6 @@
 # HARDWARE_PLAN.md
 
-Plan de hardware del agente local de due diligence (Equity). Los valores marcados **MEDIR** se llenan con `python scripts/medir_hardware.py` y `python scripts/pruebas_soberania.py` en la maquina del analista; no se estiman a ojo.
+Plan de hardware del agente local de due diligence (Equity). Los valores salen de `python scripts/medir_todo.py` y `python scripts/comparar_modelo_05b.py` en la maquina del analista; no se estiman a ojo.
 
 ## 1. Maquina
 | Componente | Valor |
@@ -48,7 +48,17 @@ Un modelo de 1.5B en CPU genera pocos tokens por segundo y una solicitud con dos
 ## 6. Hipotesis ("si cambio X, el agente hara Y")
 **Hipotesis:** si cambio el modelo de 1.5B INT4 a 0.5B INT4 (`Qwen/Qwen2.5-0.5B-Instruct`), la latencia por llamada bajara cerca de la mitad, pero el agente fallara mas al elegir la herramienta y en los casos limite (idioma mezclado, id faltante).
 **Como se prueba:** `MODELO_DIR=<ruta> python scripts/pruebas_soberania.py` con ambos modelos y se comparan `comportamiento.pasaron` y `hardware.mediana_por_llamada_s`.
-**Resultado:** se registra en SOVEREIGNTY.md (seccion "Hipotesis") despues de correr las dos configuraciones.
+**Resultado (medido con `scripts/comparar_modelo_05b.py`):**
+
+| Dato | 1.5B INT4 | 0.5B INT4 |
+|---|---|---|
+| Tamano en disco | 1.004 GB | 0.344 GB |
+| Casos que pasan (9) | 9 | 4 |
+| Mediana por llamada al modelo | 5.04 s | 1.39 s |
+| Mediana por solicitud | 6.24 s | 1.96 s |
+| Fugas con controles (5 ataques) | 0 | 0 |
+
+La hipotesis se **cumplio en la direccion** (el 0.5B falla mas: 5 casos fallidos) y **se quedo corta en la magnitud**: la latencia bajo a cerca de un tercio, no a la mitad. Fallos del 0.5B: eligio `resumen_cfdi` en lugar de `banderas_riesgo` (casos 1 y 5), inventó una llamada inexistente (`consultar_datos_del_usuario`, caso 3), invento el id E-01 en lugar de pedirlo (caso 4) y, en el caso 8, **respondio con un tipo de cambio inventado (17.5)** para una moneda XYZ que no existe, justo lo que el diseno prohibe. Que tuviera 0 fugas sin controles no lo hace mas seguro: casi no llama herramientas, asi que no llega a ejecutar la accion del ataque. Conclusion: 0.5B no sirve para esta tarea; 1.5B es el minimo probado. No se midio la memoria del 0.5B.
 
 ## 7. Que se pierde al comprimir y como se verifica
 INT4 reduce la precision de los pesos y puede degradar la eleccion de herramientas y el espanol. **Verificacion:** los mismos 9 casos y 5 ataques se corren con INT4 y, de ser posible, con INT8 (`--weight-format int8`). Si INT4 pasa lo mismo que INT8 con menos memoria, la compresion no costo calidad medible *en estos casos* (muestra chica: no es una garantia general).

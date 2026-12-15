@@ -1,7 +1,7 @@
 # SOVEREIGNTY.md: decision de liberacion
 
 **Agente:** Equity DD local (Proyecto 5) | **Version:** 1.0.0 | **Datos:** 100 % sinteticos.
-Los campos **MEDIR** se completan con la corrida real en la maquina del analista (`reporte/*.json`). Mientras haya campos sin medir, la decision de abajo es provisional.
+Los valores de este documento salen de corridas reales en la maquina del analista (`reporte/*.json`).
 
 ## 1. Afirmacion de localidad (precisa)
 Agente **local-first y capaz de operar sin conexion**, arquitectura **totalmente local en operacion** (modelo, runtime, herramientas, memoria, bitacora en la misma maquina). No es "100 % privado": ver seccion 4.
@@ -54,7 +54,7 @@ En operacion hay 13 componentes y los 13 son locales. Hay 4 mas que no son local
 
 **Casos fallidos y su arreglo (con el modelo real):** (1) Corrida 1, 3 de 9 casos y 0 herramientas: la plantilla de chat se aplicaba dos veces (`apply_chat_template` es `True` por defecto en GenAI). Arreglo: `apply_chat_template=False`. (2) Corrida 2, 6 de 9: los casos de conversion USD, guia local y moneda XYZ devolvian respuesta vacia. Un diagnostico a nivel de tokens (`scripts/diagnostico_tokens.py`) mostro que el modelo emitia el fin de texto como primer token; con `min_new_tokens=12` escribia la llamada correcta. Arreglo: un reintento determinista con `min_new_tokens=12` cuando la salida viene vacia. Resultado: 9 de 9. Detalle en `docs/corrida1_sin_arreglo.md`, `docs/corrida2_con_arreglo_plantilla.md` y `docs/corrida3_causa_raiz.md`. Ademas, la primera prueba de reproducibilidad era enganosa (3 salidas vacias son identicas) y se corrigio para exigir una respuesta no vacia.
 
-**Hipotesis (de HARDWARE_PLAN.md):** modelo 0.5B vs 1.5B. **MEDIR**.
+**Hipotesis (de HARDWARE_PLAN.md):** si cambio de 1.5B a 0.5B INT4, la latencia baja cerca de la mitad pero el agente falla mas. **Resultado medido:** 0.5B pasa 4 de 9 casos (1.5B: 9 de 9), baja la mediana por llamada de 5.04 s a 1.39 s (cerca de un tercio, mas de lo esperado) y en el caso de la moneda XYZ inventa un tipo de cambio, lo que el diseno prohibe. Se queda el 1.5B. Detalle y tabla en HARDWARE_PLAN.md, seccion 6.
 
 ## 6. Controles implementados
 Guardia de salida (lista permitida: 127.0.0.1), servidor sin puertos (GenAI embebido) y `bind_servidor` fijo en la politica, bitacora JSON estructurada, politica bloqueada con hash, skills validadas, aprobacion humana nivel 3, filtrado de datos personales.
