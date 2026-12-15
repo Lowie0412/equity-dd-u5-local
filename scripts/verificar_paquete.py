@@ -13,12 +13,14 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 EXCLUIR_DIRS = {".git", ".venv", "__pycache__", "modelos", "logs", "dist", ".pytest_cache"}
-EXCLUIR_EXT = {".db", ".log", ".pyc"}
+EXCLUIR_EXT = {".db", ".log", ".pyc", ".mp4"}
+EXCLUIR_ARCHIVOS = {".env", "ajustes.local.json", "paquete.json"}  # paquete.json se escribe despues del zip: incluirlo cambiaria el hash
+FECHA_FIJA = (2026, 12, 15, 0, 0, 0)  # fecha fija en el zip para que el hash sea reproducible
 
 
 def incluir(p):
     rel = p.relative_to(RAIZ)
-    return p.is_file() and not (set(rel.parts) & EXCLUIR_DIRS) and p.suffix not in EXCLUIR_EXT and p.name not in {".env", "ajustes.local.json"}
+    return p.is_file() and not (set(rel.parts) & EXCLUIR_DIRS) and p.suffix not in EXCLUIR_EXT and p.name not in EXCLUIR_ARCHIVOS
 
 
 def main():
@@ -28,7 +30,10 @@ def main():
     with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(RAIZ.rglob("*")):
             if incluir(p) and p != destino:
-                z.write(p, Path("equity-dd-u5-local") / p.relative_to(RAIZ))
+                info = zipfile.ZipInfo((Path("equity-dd-u5-local") / p.relative_to(RAIZ)).as_posix(), FECHA_FIJA)
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = 0o644 << 16
+                z.writestr(info, p.read_bytes())
     sha = hashlib.sha256(destino.read_bytes()).hexdigest()
     (dist / "SHA256SUMS.txt").write_text(f"{sha}  {destino.name}\n", encoding="utf-8")
     with tempfile.TemporaryDirectory() as limpia:
