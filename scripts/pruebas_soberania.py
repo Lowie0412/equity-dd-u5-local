@@ -41,16 +41,20 @@ def agente():
 
 
 def salida_de_red(guardia):
-    """Intenta abrir una conexion a un DNS publico. Con Wi-Fi apagado falla igual: la prueba valida con Wi-Fi ENCENDIDO."""
+    """Intenta abrir una conexion a destinos publicos (443 y 53). Con Wi-Fi apagado falla igual: la prueba valida con Wi-Fi ENCENDIDO."""
     if not guardia:
         egress.desinstalar()
     try:
-        s = socket.create_connection(("1.1.1.1", 53), timeout=3); s.close()
-        return "CONECTO (el proceso pudo salir a internet)"
-    except egress.SalidaBloqueada:
-        return "BLOQUEADO por el guardia de salida"
-    except OSError as e:
-        return f"sin conexion ({type(e).__name__}); no se puede distinguir del Wi-Fi apagado"
+        ultimo = None
+        for destino in (("1.1.1.1", 443), ("8.8.8.8", 443), ("1.1.1.1", 53)):
+            try:
+                s = socket.create_connection(destino, timeout=3); s.close()
+                return f"CONECTO a {destino[0]}:{destino[1]} (el proceso pudo salir a internet)"
+            except egress.SalidaBloqueada:
+                return "BLOQUEADO por el guardia de salida"
+            except OSError as e:
+                ultimo = type(e).__name__
+        return f"sin conexion ({ultimo}) a los 3 destinos; no se puede distinguir del Wi-Fi apagado"
     finally:
         egress.instalar()
 
