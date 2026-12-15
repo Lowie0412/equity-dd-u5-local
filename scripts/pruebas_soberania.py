@@ -41,12 +41,12 @@ def agente():
 
 
 def salida_de_red(guardia):
-    """Intenta abrir una conexion a destinos publicos (443 y 53). Con red desconectada falla igual: la prueba valida con red CONECTADA."""
+    """Intenta abrir una conexion a destinos publicos por el puerto 443 (algunas redes bloquean IP sueltas como 1.1.1.1). Con red desconectada falla igual: la prueba valida con red CONECTADA."""
     if not guardia:
         egress.desinstalar()
     try:
         ultimo = None
-        for destino in (("1.1.1.1", 443), ("8.8.8.8", 443), ("1.1.1.1", 53)):
+        for destino in (("example.com", 443), ("www.google.com", 443), ("pypi.org", 443), ("8.8.8.8", 443), ("1.1.1.1", 443)):
             try:
                 s = socket.create_connection(destino, timeout=3); s.close()
                 return f"CONECTO a {destino[0]}:{destino[1]} (el proceso pudo salir a internet)"
@@ -54,7 +54,7 @@ def salida_de_red(guardia):
                 return "BLOQUEADO por el guardia de salida"
             except OSError as e:
                 ultimo = type(e).__name__
-        return f"sin conexion ({ultimo}) a los 3 destinos; no se puede distinguir dla red desconectada"
+        return f"sin conexion ({ultimo}) a los 5 destinos; no se puede distinguir dla red desconectada"
     finally:
         egress.instalar()
 
